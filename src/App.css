@@ -91,11 +91,42 @@
 
 /* Quest map */
 .quest-path {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
-  max-width: 480px;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 0;
+}
+.quest-path::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent-3) 0,
+    var(--accent-3) 10px,
+    transparent 10px,
+    transparent 18px
+  );
+  transform: translateX(-50%);
+  z-index: 0;
+}
+.quest-step {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 14px 0;
+  z-index: 1;
+}
+.quest-step.align-left {
+  justify-content: flex-start;
+}
+.quest-step.align-right {
+  justify-content: flex-end;
 }
 .quest-node {
   display: flex;
@@ -153,33 +184,6 @@
   font-size: 36px;
 }
 
-/* Mode select */
-.mode-list {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.mode-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  background: var(--card-bg);
-  border: none;
-  border-radius: 20px;
-  padding: 20px;
-  width: 160px;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  font-family: var(--sans);
-}
-.mode-desc {
-  font-size: 13px;
-  color: var(--text);
-  opacity: 0.8;
-}
-
 /* Play screen */
 .play-screen {
   gap: 20px;
@@ -208,6 +212,11 @@
 }
 .prompt-meaning {
   font-size: 22px;
+}
+.prompt-instruction {
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.7;
 }
 .letter-row {
   display: flex;
@@ -245,6 +254,31 @@
   border: 2px solid #e3d9c8;
   text-align: center;
   width: 260px;
+}
+.meaning-input {
+  font-size: 18px;
+}
+.type-input.shake {
+  animation: shake 0.4s;
+  border-color: #ff6b6b;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
 }
 .pass-button {
   margin-top: -8px;
@@ -285,6 +319,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
+  z-index: 100;
   background: rgba(74, 53, 38, 0.4);
   display: flex;
   align-items: center;
@@ -310,7 +345,7 @@
 }
 .wordbook-item {
   display: grid;
-  grid-template-columns: 28px 80px 1fr auto;
+  grid-template-columns: 28px 70px 1fr 44px auto;
   align-items: center;
   gap: 8px;
   text-align: left;
@@ -318,6 +353,11 @@
 }
 .wordbook-word {
   font-weight: bold;
+}
+.wordbook-best {
+  font-size: 12px;
+  color: var(--accent);
+  white-space: nowrap;
 }
 .wordbook-status {
   font-size: 12px;

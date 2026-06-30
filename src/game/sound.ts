@@ -42,11 +42,6 @@ export function playMedalSound() {
   playTone(1320, 300, 390);
 }
 
-export function speak(word: string) {
-  if (!("speechSynthesis" in window)) return;
-  const utterance = new SpeechSynthesisUtterance(word);
-  utterance.lang = "en-US";
-  utterance.rate = 0.85;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
+export function playWrongSound() {
+  playTone(220, 140, 0, "sawtooth");
 }

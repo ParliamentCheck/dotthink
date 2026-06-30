@@ -47,12 +47,22 @@ export function recordCellResult(
   return next;
 }
 
-export function recordWordStatus(save: SaveData, wordId: string, passed: boolean): SaveData {
+export function recordWordStatus(
+  save: SaveData,
+  wordId: string,
+  passed: boolean,
+  score: number,
+): SaveData {
+  const prev = save.words[wordId];
   const next: SaveData = {
     ...save,
     words: {
       ...save.words,
-      [wordId]: { cleared: !passed, passed },
+      [wordId]: {
+        everCorrect: (prev?.everCorrect ?? false) || !passed,
+        everPassed: (prev?.everPassed ?? false) || passed,
+        bestScore: Math.max(prev?.bestScore ?? 0, score),
+      },
     },
   };
   writeSave(next);

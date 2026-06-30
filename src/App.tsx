@@ -4,12 +4,11 @@ import { TitleScreen } from "./components/TitleScreen";
 import { LevelSelect } from "./components/LevelSelect";
 import { QuestMap } from "./components/QuestMap";
 import { WordBookModal } from "./components/WordBookModal";
-import { ModeSelect } from "./components/ModeSelect";
 import { PlayScreen } from "./components/PlayScreen";
 import type { PlayResult } from "./components/PlayScreen";
 import { ResultScreen } from "./components/ResultScreen";
 import { BOSS_CATEGORY, cellId } from "./game/types";
-import type { Mode, SaveData } from "./game/types";
+import type { SaveData } from "./game/types";
 import { computeStars } from "./game/scoring";
 import { loadSave, recordCellResult, recordMedal, recordWordStatus } from "./game/storage";
 import { playClearSound, playMedalSound } from "./game/sound";
@@ -18,8 +17,7 @@ type Screen =
   | { name: "title" }
   | { name: "levelSelect" }
   | { name: "map"; level: number }
-  | { name: "modeSelect"; level: number; category: string }
-  | { name: "play"; level: number; category: string; mode: Mode }
+  | { name: "play"; level: number; category: string }
   | {
       name: "result";
       level: number;
@@ -40,7 +38,7 @@ function App() {
     const stars = computeStars(result.passCount);
     let next = save;
     for (const r of result.wordResults) {
-      next = recordWordStatus(next, r.id, r.passed);
+      next = recordWordStatus(next, r.id, r.passed, r.score);
     }
     next = recordCellResult(next, cellId(level, category), stars, result.score);
 
@@ -83,9 +81,7 @@ function App() {
           <QuestMap
             level={screen.level}
             save={save}
-            onSelectCell={(category) =>
-              setScreen({ name: "modeSelect", level: screen.level, category })
-            }
+            onSelectCell={(category) => setScreen({ name: "play", level: screen.level, category })}
             onShowWordbook={(category) => setWordbookCategory(category)}
             onBack={() => setScreen({ name: "levelSelect" })}
           />
@@ -100,24 +96,11 @@ function App() {
         </>
       );
 
-    case "modeSelect":
-      return (
-        <ModeSelect
-          level={screen.level}
-          category={screen.category}
-          onSelect={(mode) =>
-            setScreen({ name: "play", level: screen.level, category: screen.category, mode })
-          }
-          onBack={() => setScreen({ name: "map", level: screen.level })}
-        />
-      );
-
     case "play":
       return (
         <PlayScreen
           level={screen.level}
           category={screen.category}
-          mode={screen.mode}
           onFinish={(result) => handlePlayFinish(screen.level, screen.category, result)}
         />
       );
@@ -132,7 +115,7 @@ function App() {
           isBoss={screen.category === BOSS_CATEGORY}
           medalAwarded={screen.medalAwarded}
           onRetry={() =>
-            setScreen({ name: "modeSelect", level: screen.level, category: screen.category })
+            setScreen({ name: "play", level: screen.level, category: screen.category })
           }
           onMap={() => setScreen({ name: "map", level: screen.level })}
         />

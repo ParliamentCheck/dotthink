@@ -11,10 +11,11 @@ interface Props {
 
 function statusLabel(save: SaveData, wordId: string): { text: string; cls: string } {
   const status = save.words[wordId];
-  if (!status) return { text: "まだ", cls: "status-new" };
-  if (status.cleared) return { text: "せいかい済み", cls: "status-cleared" };
-  if (status.passed) return { text: "パスした", cls: "status-passed" };
-  return { text: "まだ", cls: "status-new" };
+  if (!status || (!status.everCorrect && !status.everPassed)) {
+    return { text: "まだ", cls: "status-new" };
+  }
+  if (status.everCorrect) return { text: "せいかい済み", cls: "status-cleared" };
+  return { text: "パスした", cls: "status-passed" };
 }
 
 export function WordBookModal({ level, category, save, onClose }: Props) {
@@ -28,11 +29,13 @@ export function WordBookModal({ level, category, save, onClose }: Props) {
         <ul className="wordbook-list">
           {words.map((w) => {
             const status = statusLabel(save, w.id);
+            const bestScore = save.words[w.id]?.bestScore ?? 0;
             return (
               <li key={w.id} className="wordbook-item">
-                <span className="wordbook-emoji">{w.emoji}</span>
+                <span className="wordbook-emoji">{w.emoji ?? ""}</span>
                 <span className="wordbook-word">{w.word}</span>
                 <span className="wordbook-meaning">{w.meaning}</span>
+                <span className="wordbook-best">{bestScore > 0 ? `${bestScore}点` : ""}</span>
                 <span className={`wordbook-status ${status.cls}`}>{status.text}</span>
               </li>
             );

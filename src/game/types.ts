@@ -1,4 +1,4 @@
-export type Mode = "meaning" | "listening";
+export type Direction = "spelling" | "meaning";
 
 export interface WordEntry {
   id: string;
@@ -6,7 +6,7 @@ export interface WordEntry {
   meaning: string;
   level: number;
   category: string;
-  emoji: string;
+  emoji?: string;
 }
 
 export interface CategoryInfo {
@@ -30,8 +30,9 @@ export function cellId(level: number, category: string): CellId {
 export const BOSS_CATEGORY = "__boss__";
 
 export interface WordStatus {
-  cleared: boolean;
-  passed: boolean;
+  everCorrect: boolean;
+  everPassed: boolean;
+  bestScore: number;
 }
 
 export interface CellProgress {
