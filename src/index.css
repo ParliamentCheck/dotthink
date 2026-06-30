@@ -1,0 +1,42 @@
+:root {
+  --bg: #fff7ed;
+  --text: #5b4636;
+  --text-h: #4a3526;
+  --accent: #ff9466;
+  --accent-2: #6ec6b0;
+  --accent-3: #ffd166;
+  --card-bg: #ffffff;
+  --shadow: rgba(91, 70, 54, 0.15) 0 8px 20px -6px;
+  --sans: "Kosugi Maru", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+
+  font: 18px/145% var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sans);
+  color: var(--text-h);
+  margin: 0 0 12px;
+}
